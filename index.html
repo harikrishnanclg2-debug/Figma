@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration</title>
+  <style>
+    :root {
+      --primary: #4f46e5;       /* replace with your Figma colors */
+      --primary-dark: #4338ca;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      max-width: 950px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Left: event info */
+    .event-info {
+      flex: 1;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .event-info h1 { font-size: 32px; margin-bottom: 12px; }
+    .event-info p { opacity: 0.9; line-height: 1.6; margin-bottom: 24px; }
+    .event-info ul { list-style: none; }
+    .event-info li { margin-bottom: 12px; font-size: 15px; }
+
+    /* Right: form */
+    .form-section { flex: 1.2; padding: 40px; }
+    .form-section h2 { margin-bottom: 4px; }
+    .form-section .sub { color: var(--muted); margin-bottom: 24px; font-size: 14px; }
+
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .row { display: flex; gap: 12px; }
+    .row .field { flex: 1; }
+
+    .error { color: #dc2626; font-size: 12px; margin-top: 4px; display: none; }
+    .field.invalid input, .field.invalid select { border-color: #dc2626; }
+    .field.invalid .error { display: block; }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: var(--primary-dark); }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .success .tick { font-size: 56px; color: #16a34a; }
+    .success h2 { margin: 12px 0 6px; }
+
+    @media (max-width: 760px) {
+      .container { flex-direction: column; }
+      .event-info, .form-section { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Event details -->
+    <div class="event-info">
+      <h1>Tech Summit 2026</h1>
+      <p>Join developers, designers, and innovators for a day of talks, workshops, and networking.</p>
+      <ul>
+        <li>📅 Date: 15 January 2027</li>
+        <li>⏰ Time: 9:00 AM – 5:00 PM</li>
+        <li>📍 Venue: Chennai Trade Centre</li>
+        <li>🎟️ Free entry, limited seats</li>
+      </ul>
+    </div>
+
+    <!-- Registration form -->
+    <div class="form-section">
+      <div id="formWrap">
+        <h2>Register Now</h2>
+        <p class="sub">Fill in your details to reserve your seat.</p>
+
+        <form id="regForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="John">
+              <div class="error">Enter your first name</div>
+            </div>
+            <div class="field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Doe">
+              <div class="error">Enter your last name</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="john@example.com">
+            <div class="error">Enter a valid email</div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="9876543210">
+            <div class="error">Enter a 10-digit phone number</div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="ticket">Ticket Type</label>
+              <select id="ticket">
+                <option value="">Select</option>
+                <option>General</option>
+                <option>Student</option>
+                <option>VIP</option>
+              </select>
+              <div class="error">Select a ticket type</div>
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <input type="number" id="guests" min="1" max="5" value="1">
+              <div class="error">Choose 1 to 5 guests</div>
+            </div>
+          </div>
+
+          <button type="submit">Register</button>
+        </form>
+      </div>
+
+      <!-- Success message -->
+      <div class="success" id="success">
+        <div class="tick">✔</div>
+        <h2>Registration Successful!</h2>
+        <p id="successMsg"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+
+    function setInvalid(input, bad) {
+      input.closest('.field').classList.toggle('invalid', bad);
+      return !bad;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const fname = document.getElementById('fname');
+      const lname = document.getElementById('lname');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const ticket = document.getElementById('ticket');
+      const guests = document.getElementById('guests');
+
+      const results = [
+        setInvalid(fname, fname.value.trim() === ''),
+        setInvalid(lname, lname.value.trim() === ''),
+        setInvalid(email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)),
+        setInvalid(phone, !/^\d{10}$/.test(phone.value)),
+        setInvalid(ticket, ticket.value === ''),
+        setInvalid(guests, guests.value < 1 || guests.value > 5)
+      ];
+
+      if (results.every(Boolean)) {
+        // Replace this with a fetch() call to your backend
+        document.getElementById('formWrap').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+        document.getElementById('successMsg').textContent =
+          `Thank you, ${fname.value}! A confirmation will be sent to ${email.value}.`;
+      }
+    });
+  </script>
+
+</body>
+</html>
